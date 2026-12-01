@@ -80,13 +80,14 @@ def ab(b,s,d,a,be,y):
  m=gn(b,s)
  if not m:return-10000+y
  m.sort(key=lambda z:-(sum(175 if b[x]in(2,4)else 100 for x in z[1])+60*((b[z[0][0]]==1 and R[z[0][-1]]==7)or(b[z[0][0]]==3 and R[z[0][-1]]==0))))
- r=-99999;f=2
+ if e and e[3]in m:m.remove(e[3]);m.insert(0,e[3])
+ r=-99999;f=2;h=m[0]
  for z in m:
   w=ap(b,z);v=-ab(b,1-s,d-1,-be,-a,y+1);un(b,z,w)
-  if v>r:r=v
+  if v>r:r=v;h=z
   if v>a:a=v;f=0
   if a>=be:f=1;break
- D[k]=(d,r,f);return r
+ D[k]=(d,r,f,h);return r
 def rt(b,s):
  m=gn(b,s)
  if len(m)<2:return m[0]
@@ -94,6 +95,7 @@ def rt(b,s):
  for d in(2,4,6,8):
   a=-99999;h=m[0]
   m.sort(key=lambda z:-(sum(175 if b[x]in(2,4)else 100 for x in z[1])))
+  m.remove(g);m.insert(0,g)
   for z in m:
    w=ap(b,z);v=-ab(b,1-s,d-1,-99999,-a,1);un(b,z,w)
    if v>a:a=v;h=z
